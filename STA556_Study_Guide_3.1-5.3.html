@@ -1,0 +1,340 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STA 556 Study Guide</title><style>
+:root{--bg:#fff;--fg:#1f2328;--card:#f6f8fa;--bd:#d1d9e0;--ac:#0969da;--ans:#eef6ff}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--card:#161b22;--bd:#30363d;--ac:#58a6ff;--ans:#0f2238}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+main{max-width:820px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:1.9rem;line-height:1.25}
+h2{margin-top:2.2em;padding-bottom:.3em;border-bottom:1px solid var(--bd)}
+h3{margin-top:1.8em;color:var(--ac)}
+code{background:var(--card);border:1px solid var(--bd);border-radius:5px;padding:.1em .35em;font-size:.88em;word-break:break-word}
+pre{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:12px;overflow-x:auto}
+pre code{border:0;padding:0;background:none}
+hr{border:0;border-top:1px solid var(--bd);margin:2em 0}
+details{margin:6px 0 20px;border:1px solid var(--bd);border-radius:8px;background:var(--card)}
+summary{cursor:pointer;padding:8px 12px;color:var(--ac);font-weight:600;user-select:none}
+.ans{padding:4px 14px 10px;background:var(--ans);border-top:1px solid var(--bd);border-radius:0 0 8px 8px}
+.ans p{margin:.5em 0}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--bd);padding:8px 16px;display:flex;gap:8px;justify-content:center}
+button{font:inherit;font-size:.9rem;padding:5px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer}
+button:hover{border-color:var(--ac)}
+@media(max-width:600px){body{font-size:15px}}
+</style></head><body><div class="bar"><button id="o">Show all answers</button><button id="c">Hide all answers</button></div><main><h1>STA 556 Exam Study Guide: Sections 3.1 to 5.3</h1>
+<p>Covers: <strong>3.1</strong> EDA &amp; Visualization · <strong>4.1</strong> Modular Programming &amp; Functions · <strong>4.2</strong> Reproducibility &amp; Reporting · <strong>5.1</strong> Matrix Computation &amp; Linear Algebra · <strong>5.2</strong> Simulation &amp; Monte Carlo Methods · <strong>5.3</strong> Bootstrap &amp; Permutation Methods.</p>
+<h2>How to use this guide</h2>
+<ul>
+<li><strong>Part 1</strong> is a quick-reference cheat sheet.</li>
+<li><strong>Part 2</strong> has 68 conceptual questions, grouped by section.</li>
+<li><strong>Part 3</strong> has 46 code and syntax questions.</li>
+<li>Every question has a collapsed <strong>Show answer</strong> dropdown directly beneath it. Answer on paper first, then click to check. For code questions, run them in Python to confirm.</li>
+</ul>
+<h2>Part 1: Quick reference</h2>
+<h3>Slicing and indexing</h3>
+<ul>
+<li><code>seq[start:stop:step]</code>: <strong>stop is excluded</strong>; negative indexes count from the end; <code>x[::-1]</code> reverses.</li>
+<li>2-D NumPy: <code>X[rows, cols]</code>. An integer index drops a dimension (<code>X[:, 1].shape</code> is <code>(n,)</code>), while a slice keeps it (<code>X[:, 1:2].shape</code> is <code>(n, 1)</code>).</li>
+<li>Boolean mask: <code>X[X &gt; 5]</code>. List of columns: <code>X[:, [0, 2]]</code>.</li>
+<li>pandas: <code>.loc</code> is label-based (end inclusive), <code>.iloc</code> is position-based (end exclusive).</li>
+<li>Slices past the end do not raise errors; a single out-of-range integer index does (<code>IndexError</code>).</li>
+</ul>
+<h3>Syntax to know cold</h3>
+<ul>
+<li>Plots: <code>plt.hist(x, bins=)</code>, <code>sns.kdeplot</code>, <code>sns.countplot</code>, <code>sns.boxplot</code>, <code>sns.stripplot</code>, <code>sns.violinplot</code>, <code>sns.scatterplot(hue=)</code>, <code>sns.relplot(col=)</code>, <code>ggplot(df, aes(...)) + geom_point() + geom_smooth() + facet_wrap('group')</code>, <code>fig.savefig('f.png', dpi=300, bbox_inches='tight')</code>.</li>
+<li>Functions: <code>def f(a, b=0) -&gt; float:</code>, docstrings, <code>map</code>, <code>filter</code>, <code>functools.reduce</code>, <code>lambda x: x**2</code>.</li>
+<li>Quarto/environment: <code>quarto render report.qmd --to docx</code>, <code>quarto preview report.qmd</code>, <code>#| echo: false</code>, <code>python -m pip freeze &gt; requirements.txt</code>, <code>python -m pip install -r requirements.txt</code>.</li>
+<li>NumPy: <code>x.shape</code>, <code>x.reshape(-1, 1)</code>, <code>X.mean(axis=0, keepdims=True)</code>, <code>A @ B</code>, <code>np.linalg.solve</code>, <code>np.linalg.lstsq(X, y, rcond=None)</code>, <code>np.linalg.qr</code>, <code>np.linalg.svd(X, full_matrices=False)</code>, <code>np.allclose</code>.</li>
+<li>Random: <code>rng = np.random.default_rng(556)</code>, <code>rng.normal/uniform/binomial/poisson/exponential/choice/permutation</code>.</li>
+<li>Resampling: <code>rng.choice(x, size=len(x), replace=True)</code>, <code>np.quantile(b, [0.025, 0.975])</code>, <code>rng.permutation(combined)</code>.</li>
+</ul>
+<hr />
+<h2>Part 2: Conceptual questions</h2>
+<h3>Section 3.1: EDA &amp; Visualization</h3>
+<p><strong>Q1.</strong> What is exploratory data analysis, why is it described as iterative, and what is the lesson of Anscombe's quartet?</p>
+<details><summary>Show answer</summary><div class="ans"><p>EDA is investigating data before or alongside formal modeling: question, inspect, summarize, visualize, find patterns or anomalies, ask better questions, model. It is iterative because the first plot usually generates the next question. Anscombe's quartet: datasets with nearly identical numerical summaries can have very different visual structure, so summaries and graphics should complement each other.</p></div></details>
+<p><strong>Q2.</strong> For each situation, name a suitable display: (a) one continuous variable, (b) one categorical variable, (c) two continuous variables, (d) a continuous variable across groups, (e) two categorical variables. What should you identify before choosing any plot?</p>
+<details><summary>Show answer</summary><div class="ans"><p>(a) histogram, density, boxplot, ECDF, rug. (b) counts or proportions via <code>value_counts</code> and a count plot. (c) scatterplot. (d) boxplot, violin, strip, swarm, grouped density. (e) contingency table (<code>pd.crosstab</code>) with grouped or stacked bars or a heatmap. First identify the variable types (categorical nominal/ordinal, numeric discrete/continuous) and what you want to learn.</p></div></details>
+<p><strong>Q3.</strong> Why can changing the number of histogram bins change your interpretation? How does a density plot differ from a histogram, and why is it not the raw data?</p>
+<details><summary>Show answer</summary><div class="ans"><p>Too few bins hide structure; too many emphasize random noise; there is no single correct number and defaults are not authoritative. A density plot is a smoothed estimate whose look depends on smoothing choices, so fine features are smoothed away and individual observations are not shown.</p></div></details>
+<p><strong>Q4.</strong> What does a boxplot summarize and what does it hide? Why overlay a strip plot, and what can a violin plot show that a boxplot may not?</p>
+<details><summary>Show answer</summary><div class="ans"><p>A boxplot shows median, quartiles/IQR, and potential outliers; it hides distribution shape (multimodality), sample size, clusters, and gaps. Overlaying a strip plot shows the raw points, which reveals sample sizes, clusters, gaps, and unusual values, especially with small or unequal groups. A violin plot shows overall distributional shape that a boxplot can hide.</p></div></details>
+<p><strong>Q5.</strong> Why should you look at a scatterplot before interpreting a correlation coefficient?</p>
+<details><summary>Show answer</summary><div class="ans"><p>A correlation coefficient summarizes only one aspect of association, and very different patterns (curvature, clusters, outliers, changing variance) can share similar correlations. Inspect the relationship visually first.</p></div></details>
+<p><strong>Q6.</strong> List the components of the Grammar of Graphics. How would you read <code>ggplot(df, aes(x='age', y='score')) + geom_point()</code> in words?</p>
+<details><summary>Show answer</summary><div class="ans"><p>Data, variables, aesthetic mappings, geometric objects (geoms), scales, coordinate system, facets, theme. Reading: take <code>df</code>, map <code>age</code> to x and <code>score</code> to y, draw points.</p></div></details>
+<p><strong>Q7.</strong> Explain mapping versus setting an aesthetic using <code>aes(color='group')</code> and <code>geom_point(color='black')</code>.</p>
+<details><summary>Show answer</summary><div class="ans"><p><code>aes(color='group')</code> maps color to a variable, so color encodes data (one color per group, with a legend). <code>geom_point(color='black')</code> sets a fixed style for every point. Mapped aesthetics encode data; set aesthetics style the plot.</p></div></details>
+<p><strong>Q8.</strong> What does adding a second layer such as <code>geom_smooth()</code> contribute? When is faceting preferable to mapping a variable to color?</p>
+<details><summary>Show answer</summary><div class="ans"><p>Each layer adds information: points show the raw data and the smooth shows the overall trend. Faceting creates separate panels per subset and is often clearer than adding more encodings to a crowded plot, for example when overlapping groups make a colored scatterplot hard to read.</p></div></details>
+<p><strong>Q9.</strong> Compare the roles of matplotlib, seaborn, and plotnine. Are they mutually exclusive?</p>
+<details><summary>Show answer</summary><div class="ans"><p>matplotlib is low-level and highly customizable; seaborn is higher-level statistical plotting built on matplotlib; plotnine is an explicit Grammar of Graphics implementation (<code>ggplot + aes + geom</code>). They are complementary.</p></div></details>
+<p><strong>Q10.</strong> Why can a truncated y-axis mislead in a bar chart, but not necessarily in other plots? What question should you ask about every use of color? Name some forms of chartjunk.</p>
+<details><summary>Show answer</summary><div class="ans"><p>Bar length encodes magnitude, so a truncated baseline exaggerates differences; in other plots (like scatterplots) zero is not always required. Ask what information the color encodes; if nothing, it may be unnecessary, and color should not be the only cue (accessibility). Chartjunk: 3D effects, heavy backgrounds, excessive gridlines, decorative icons, unnecessary colors.</p></div></details>
+<p><strong>Q11.</strong> What is overplotting, and what strategies reduce it?</p>
+<details><summary>Show answer</summary><div class="ans"><p>With many observations, points overlap and hide density. Remedies: smaller markers, transparency (<code>alpha</code>), hexbin plots, 2-D densities, sampling, aggregation.</p></div></details>
+<p><strong>Q12.</strong> How does an exploratory plot differ from a communication-quality figure? Name features of a publication-quality figure, when you would save PNG versus PDF/SVG, and how a plot can reveal data-quality problems.</p>
+<details><summary>Show answer</summary><div class="ans"><p>Exploratory plots are fast and minimally styled; do not polish them all, but do not treat a default plot as a final figure. Communication figures have readable labels with units, a meaningful title, clear legend, sensible scales, suitable aspect ratio and size, sufficient resolution (e.g. dpi=300), and consistent formatting. PNG is raster; PDF and SVG are vector; choose by destination. Plots reveal data problems such as <code>age = 999</code> in a histogram or inconsistent category labels (Male, male, M, MALE) in a count plot, so visualization is part of validation and cleaning.</p></div></details>
+<h3>Section 4.1: Modular Programming &amp; Functions</h3>
+<p><strong>Q13.</strong> Why are functions better than copy-pasting a block of code? Give at least three problems that copy-paste creates.</p>
+<details><summary>Show answer</summary><div class="ans"><p>A function names a computational idea. Copy-paste means changes must be made in several places, inconsistencies appear, testing is harder, and intent is less clear.</p></div></details>
+<p><strong>Q14.</strong> In <code>def standardize(values)</code> called as <code>standardize(scores)</code>, which is the parameter and which is the argument? Why should a function usually <code>return</code> a value rather than <code>print</code> it?</p>
+<details><summary>Show answer</summary><div class="ans"><p><code>values</code> is the parameter; <code>scores</code> is the argument. Returned values can be assigned, tested, combined, and reused downstream; printing only displays a value.</p></div></details>
+<p><strong>Q15.</strong> What are the two properties of a pure function? List four kinds of side effects.</p>
+<details><summary>Show answer</summary><div class="ans"><p>The same inputs give the same outputs, and there are no observable side effects outside the function. Side effects: modifying a global, mutating an input, writing a file, printing, changing a database, making an API request.</p></div></details>
+<p><strong>Q16.</strong> Why is mutating an input list inside a function considered surprising? What is a less surprising alternative?</p>
+<details><summary>Show answer</summary><div class="ans"><p>The caller's data changes without an obvious signal. A less surprising version returns a new object, e.g. <code>return scores + [100]</code>, leaving the input unchanged.</p></div></details>
+<p><strong>Q17.</strong> Pure functions are not always better. Explain, and state the design principle for where side effects should live in a workflow.</p>
+<details><summary>Show answer</summary><div class="ans"><p>Some tasks inherently involve side effects (reading data, writing CSVs, saving plots, API calls). Keep transformation logic as pure as practical and isolate side effects near the boundaries: read, pure transformations, summaries, write output.</p></div></details>
+<p><strong>Q18.</strong> What does the LEGB rule describe? What is the difference between local and global scope?</p>
+<details><summary>Show answer</summary><div class="ans"><p>Names are resolved Local, Enclosing, Global, Built-in. Local variables exist only inside the function; global names are defined at module level and are visible inside functions.</p></div></details>
+<p><strong>Q19.</strong> Why are hidden global dependencies a problem, and how do you fix them?</p>
+<details><summary>Show answer</summary><div class="ans"><p>Hidden globals make dependencies less obvious and results depend on external state. Pass dependencies as parameters, often with defaults: <code>classify(score, threshold=80)</code>; <code>summarize(data)</code> rather than reading a global <code>df</code>.</p></div></details>
+<p><strong>Q20.</strong> Explain separation of concerns and function composition, using a clean/filter/summarize pipeline as an example.</p>
+<details><summary>Show answer</summary><div class="ans"><p>A function should usually do one coherent thing (clean, summarize, plot, save separately rather than one giant <code>do_everything</code>). Composition chains them: <code>clean_data</code>, then <code>filter_data</code>, then <code>summarize_data</code>, so the code reads like a description of the analysis.</p></div></details>
+<p><strong>Q21.</strong> What does it mean that functions are first-class objects? What is a higher-order function?</p>
+<details><summary>Show answer</summary><div class="ans"><p>Functions can be assigned to names, stored, passed to other functions, and returned (<code>f = square; f(5)</code>). A higher-order function accepts a function or returns one, e.g. <code>apply_twice(function, value)</code>.</p></div></details>
+<p><strong>Q22.</strong> Describe what <code>map</code>, <code>filter</code>, and <code>reduce</code> each do. Which one collapses many values into one?</p>
+<details><summary>Show answer</summary><div class="ans"><p><code>map</code> applies a function to every item; <code>filter</code> keeps items for which a predicate is true; <code>reduce</code> repeatedly combines items into one value (<code>((1+2)+3)+4</code>). <code>reduce</code> collapses many values into one, like sum, min, max, product.</p></div></details>
+<p><strong>Q23.</strong> When might a list comprehension be clearer than <code>map</code>/<code>filter</code>? When is a lambda appropriate and when should you use a named function?</p>
+<details><summary>Show answer</summary><div class="ans"><p>For simple transformations, comprehensions are often clearer; map's conceptual value is separating transformation from iteration. Use a lambda for short, local behavior; use a named function when the logic is complicated.</p></div></details>
+<p><strong>Q24.</strong> What are type hints and docstrings for? Does Python enforce type hints at runtime?</p>
+<details><summary>Show answer</summary><div class="ans"><p>They improve readability, documentation, IDE assistance, and static analysis (and <code>help(f)</code> / <code>f.__doc__</code> show docstrings). Type hints are not enforced by Python at runtime.</p></div></details>
+<p><strong>Q25.</strong> What does it mean to treat a function as a contract? How does a defensive check such as raising <code>ValueError</code> support that?</p>
+<details><summary>Show answer</summary><div class="ans"><p>State what it expects (e.g. DataFrame with a score column), what it returns (float), and what it guarantees (mean of nonmissing scores). A defensive check turns an assumption into an explicit error: <code>if 'score' not in data.columns: raise ValueError(...)</code>.</p></div></details>
+<p><strong>Q26.</strong> Why move reusable functions into modules such as <code>src/summaries.py</code>? What is the course convention for running code so that <code>from src...</code> imports work?</p>
+<details><summary>Show answer</summary><div class="ans"><p>Modules separate reusable logic from the exploratory notebook, making code easier to reuse, test, debug, document, and change. Convention: open the repository root as the Codespace workspace and run from that project context, so <code>from src.summaries import double</code> works; do not change into <code>notebooks/</code> and launch a separate Jupyter server.</p></div></details>
+<h3>Section 4.2: Reproducibility &amp; Reporting</h3>
+<p><strong>Q27.</strong> Define computational reproducibility (what four ingredients?) and distinguish it from replicability.</p>
+<details><summary>Show answer</summary><div class="ans"><p>Reproducible means another person can regenerate the same result using the same data, code, computational environment, and instructions. Replicability means an independent study or implementation reaches consistent conclusions with new data or methods. STA 556 focuses on computational reproducibility.</p></div></details>
+<p><strong>Q28.</strong> What is the copy-and-paste problem in reporting, and how does a dynamic report solve it?</p>
+<details><summary>Show answer</summary><div class="ans"><p>Manually typed numbers (e.g. 'mean was 84.7') go stale when data change (code now gives 85.3): a synchronization failure. A dynamic report derives values, tables, and figures from the code that does the analysis.</p></div></details>
+<p><strong>Q29.</strong> What is literate programming?</p>
+<details><summary>Show answer</summary><div class="ans"><p>Combining narrative, code, and results in one source document so explanation and analysis cannot easily drift apart.</p></div></details>
+<p><strong>Q30.</strong> What is the hidden-state problem in Jupyter notebooks? What does 'restart and run all' test, and what order should cells follow?</p>
+<details><summary>Show answer</summary><div class="ans"><p>Cells executed out of order can leave a notebook that looks correct but depends on state not shown. Restart the kernel and run all cells top to bottom; if it fails, the notebook is not self-contained. Order should follow reading order: imports, configuration, load, clean, analyze, visualize, interpret.</p></div></details>
+<p><strong>Q31.</strong> What does Quarto do? What does a <code>.qmd</code> file contain, and how do Quarto and Jupyter relate?</p>
+<details><summary>Show answer</summary><div class="ans"><p>Quarto is a publishing system that runs embedded Python and renders HTML, PDF, Word, slides, and more. A <code>.qmd</code> has YAML front matter (title, author, format, jupyter), Markdown, and executable code blocks. Quarto can render <code>.ipynb</code> directly or execute <code>.qmd</code> using Jupyter; they are complementary.</p></div></details>
+<p><strong>Q32.</strong> What is the difference between <code>quarto preview</code> and <code>quarto render</code>, and when do you use each?</p>
+<details><summary>Show answer</summary><div class="ans"><p><code>quarto preview</code> runs a live preview while you edit (in Codespaces the server runs in the Codespace and is exposed via a forwarded port). <code>quarto render</code> produces the final output. Workflow: edit, preview, revise, render.</p></div></details>
+<p><strong>Q33.</strong> How can a report hide code from some audiences yet remain transparent?</p>
+<details><summary>Show answer</summary><div class="ans"><p>Use <code>execute: echo: false</code> for the whole document or <code>#| echo: false</code> per block; for HTML use code folding so readers can expand code when they want it.</p></div></details>
+<p><strong>Q34.</strong> What does <code>requirements.txt</code> record, and what does it not record?</p>
+<details><summary>Show answer</summary><div class="ans"><p>It records installed package names and versions (from <code>pip freeze</code>) so the Python environment can be recreated. It does not record the Python version itself, system libraries, the data, or the code logic, so it solves only part of reproducibility.</p></div></details>
+<p><strong>Q35.</strong> Why must randomness be controlled in a reproducible analysis? Contrast <code>np.random.normal(size=100)</code> with a seeded generator.</p>
+<details><summary>Show answer</summary><div class="ans"><p>Unseeded randomness gives different values each run, so results cannot be regenerated. A seeded generator (<code>np.random.default_rng(556)</code>) makes stochastic computations repeatable.</p></div></details>
+<p><strong>Q36.</strong> Why should raw data stay unchanged, and why should rendered outputs not be treated as the source of truth?</p>
+<details><summary>Show answer</summary><div class="ans"><p>Manual edits to raw data are hard to audit; keep <code>data/raw</code> unchanged and write cleaned output to <code>data/processed</code>. Rendered outputs are products; if you hand-edit a <code>.docx</code>, the source no longer represents the report. Edit the <code>.qmd</code>, <code>.ipynb</code>, or <code>.py</code> and re-render.</p></div></details>
+<p><strong>Q37.</strong> Explain one-source-many-outputs, parameterized reports, and automated reporting. What risk does caching introduce?</p>
+<details><summary>Show answer</summary><div class="ans"><p>One <code>.qmd</code> source renders to HTML, PDF, and Word, keeping them synchronized. A parameterized report is a template plus a parameter (e.g. state) producing a specific report. Automated reporting replaces manual steps with a pipeline (prepare data, then render). Caching saves time but raises the question of whether cached results are still valid for the current data and code.</p></div></details>
+<p><strong>Q38.</strong> Why does reproducible not mean correct?</p>
+<details><summary>Show answer</summary><div class="ans"><p>A workflow can reproduce a wrong answer every time (e.g. an incorrect model). Reproducibility makes work inspectable but you still need correct statistical reasoning, validated data, appropriate methods, and testing.</p></div></details>
+<h3>Section 5.1: Matrix Computation &amp; Linear Algebra</h3>
+<p><strong>Q39.</strong> Why use NumPy arrays instead of Python lists for numerical work?</p>
+<details><summary>Show answer</summary><div class="ans"><p>Arrays provide homogeneous numerical storage, multidimensional structure, vectorized operations, broadcasting, optimized numerical routines, and linear algebra functions.</p></div></details>
+<p><strong>Q40.</strong> What is the difference between shapes <code>(n,)</code>, <code>(n, 1)</code>, and <code>(1, n)</code>, and how do you create each from a 1-D array?</p>
+<details><summary>Show answer</summary><div class="ans"><p><code>(n,)</code> is a 1-D array with no row/column orientation; <code>(n, 1)</code> is a column vector (<code>x.reshape(-1, 1)</code>); <code>(1, n)</code> is a row vector (<code>x.reshape(1, -1)</code>). They behave differently in broadcasting and matrix multiplication.</p></div></details>
+<p><strong>Q41.</strong> What does vectorization mean? Does it mean there are no loops?</p>
+<details><summary>Show answer</summary><div class="ans"><p>Expressing operations in array form (<code>x ** 2</code>) so optimized compiled routines do the iteration. It does not mean no loops; the loop just runs inside NumPy rather than in Python. Benefits: readability, concision, speed, and resemblance to the math.</p></div></details>
+<p><strong>Q42.</strong> State NumPy's broadcasting rules.</p>
+<details><summary>Show answer</summary><div class="ans"><p>Compare shapes from the rightmost dimension moving left. Two dimensions are compatible if they are equal or one of them is 1 (missing leading dimensions count as 1). Otherwise NumPy raises an error.</p></div></details>
+<p><strong>Q43.</strong> What does the <code>axis</code> argument control? What does <code>keepdims=True</code> do and why is it useful?</p>
+<details><summary>Show answer</summary><div class="ans"><p><code>axis</code> says which dimension to collapse: <code>axis=0</code> collapses rows (one value per column); <code>axis=1</code> collapses columns (one value per row). <code>keepdims=True</code> retains the collapsed dimension (shape <code>(1, p)</code> instead of <code>(p,)</code>), making broadcasting explicit and safer.</p></div></details>
+<p><strong>Q44.</strong> Distinguish <code>A * B</code> from <code>A @ B</code>. What is the dimension rule for matrix multiplication?</p>
+<details><summary>Show answer</summary><div class="ans"><p><code>A * B</code> is element-wise (shapes must broadcast); <code>A @ B</code> is matrix multiplication. For <code>A</code> (m×n) and <code>B</code> (n×p) the inner dimensions must match and the result is m×p.</p></div></details>
+<p><strong>Q45.</strong> Why is <code>np.linalg.inv(X.T @ X) @ X.T @ y</code> discouraged? What should you use for <code>Ax = b</code> and for least squares?</p>
+<details><summary>Show answer</summary><div class="ans"><p>Explicit inversion is usually not the preferred numerical approach; it is less stable and more wasteful than a solver. Use <code>np.linalg.solve(A, b)</code> for <code>Ax = b</code> and <code>np.linalg.lstsq(X, y, rcond=None)</code> for least squares.</p></div></details>
+<p><strong>Q46.</strong> What does QR decomposition produce, what properties do Q and R have, and why is it useful for least squares?</p>
+<details><summary>Show answer</summary><div class="ans"><p><code>X = QR</code> with Q having orthonormal columns and R upper triangular. It gives a stable route to least squares without forming an inverse, using the orthogonality of Q. Matrix decompositions turn numerical problems into structured subproblems.</p></div></details>
+<p><strong>Q47.</strong> Describe the SVD, the ordering of singular values, low-rank approximation, and the connection to PCA.</p>
+<details><summary>Show answer</summary><div class="ans"><p><code>X = U Σ Vᵀ</code> (left singular vectors, singular values, right singular vectors). NumPy returns singular values in a 1-D array <code>s</code>, largest to smallest. A rank-k approximation keeps the first k components: <code>U[:, :k] @ np.diag(s[:k]) @ Vt[:k, :]</code>. For centered data, dominant singular directions give the computational basis for PCA.</p></div></details>
+<p><strong>Q48.</strong> Define rank and condition number. How do multicollinearity, small singular values, and unstable coefficients relate?</p>
+<details><summary>Show answer</summary><div class="ans"><p>Rank is the number of linearly independent directions (related to the number of non-negligible singular values; <code>np.linalg.matrix_rank</code>). A large condition number (<code>np.linalg.cond</code>) means sensitivity to small perturbations. If predictors are nearly dependent (x₂ ≈ 2x₁), the design matrix has small singular values, a large condition number, unstable coefficient estimates, and sensitivity to numerical error.</p></div></details>
+<p><strong>Q49.</strong> Why use <code>np.allclose</code> instead of <code>==</code> for floating-point matrices? When are loops acceptable, and why benchmark before optimizing?</p>
+<details><summary>Show answer</summary><div class="ans"><p>Floating-point arithmetic is approximate, so exact equality fails; <code>np.allclose</code> compares within tolerances. Loops are fine when operations are inherently sequential, an array formulation is unnatural, or vectorization hurts clarity. Benchmark (<code>%timeit</code>) because performance depends on problem size; do not optimize without measuring.</p></div></details>
+<h3>Section 5.2: Simulation &amp; Monte Carlo Methods</h3>
+<p><strong>Q50.</strong> What are pseudorandom numbers? Why is <code>rng = np.random.default_rng(seed)</code> preferred to a global <code>np.random.seed</code>?</p>
+<details><summary>Show answer</summary><div class="ans"><p>Pseudorandom numbers come from a deterministic algorithm started from a seed and behave statistically like random draws; the same seed reproduces the same sequence. A generator object makes randomness an explicit dependency and avoids relying on global random state.</p></div></details>
+<p><strong>Q51.</strong> Why pass <code>rng</code> into simulation functions? Why is resetting the seed inside a loop a bug, and what is the concern with parallel simulation?</p>
+<details><summary>Show answer</summary><div class="ans"><p>Passing <code>rng</code> makes the randomness source explicit, easier to test and reproduce. Resetting the seed in a loop regenerates the same sequence every iteration; initialize once and draw sequentially. In parallel runs, each worker needs an independent stream; giving every worker the same seed duplicates simulations.</p></div></details>
+<p><strong>Q52.</strong> Describe the Monte Carlo workflow. How do you estimate a probability using an indicator, and how does Monte Carlo integration work?</p>
+<details><summary>Show answer</summary><div class="ans"><p>Define the target quantity, generate random samples, compute the statistic, repeat many times, average, and approximate the target. Probability: <code>P(X &gt; c)</code> equals <code>E[I(X &gt; c)]</code>, estimated by <code>(x &gt; c).mean()</code> since True/False act as 1/0. Integration: write the integral as an expectation (e.g. ∫₀¹ x² dx = E[X²] for Uniform(0,1)) and estimate it with a sample average.</p></div></details>
+<p><strong>Q53.</strong> How does Monte Carlo error scale with the number of simulations M? What is the practical implication, and how is the Monte Carlo standard error estimated?</p>
+<details><summary>Show answer</summary><div class="ans"><p>Standard error shrinks roughly like 1/√M. Cutting error by a factor of 10 requires about 100 times as many simulations. MCSE estimate: <code>g.std(ddof=1) / np.sqrt(len(g))</code>, where <code>g</code> are the simulated values being averaged.</p></div></details>
+<p><strong>Q54.</strong> State inverse-transform sampling and explain why it works.</p>
+<details><summary>Show answer</summary><div class="ans"><p>If <code>U ~ Uniform(0,1)</code> and F is a CDF, then <code>X = F⁻¹(U)</code> has CDF F. Because <code>P(X ≤ x) = P(F⁻¹(U) ≤ x) = P(U ≤ F(x)) = F(x)</code>, since a uniform variable falls below <code>F(x)</code> with probability <code>F(x)</code>.</p></div></details>
+<p><strong>Q55.</strong> Derive an Exponential(rate λ) draw from a Uniform(0,1) value. Why can <code>1 - U</code> be replaced by <code>U</code>?</p>
+<details><summary>Show answer</summary><div class="ans"><p><code>F(x) = 1 - exp(-λx)</code>. Set <code>u = F(x)</code> and solve: <code>x = -log(1 - u) / λ</code>. Since <code>1 - U</code> is also Uniform(0,1), <code>x = -log(u) / λ</code> works too (provided U is in (0,1)); the formulas can differ numerically at extremes.</p></div></details>
+<p><strong>Q56.</strong> How do you simulate a discrete variable (A 0.2, B 0.5, C 0.3) from a uniform draw?</p>
+<details><summary>Show answer</summary><div class="ans"><p>Use cumulative probabilities A 0.2, B 0.7, C 1.0: <code>U &lt; 0.2</code> gives A, <code>0.2 ≤ U &lt; 0.7</code> gives B, <code>U ≥ 0.7</code> gives C.</p></div></details>
+<p><strong>Q57.</strong> How does simulation show a sampling distribution? What happens to the distribution of sample means from a skewed source?</p>
+<details><summary>Show answer</summary><div class="ans"><p>Simulate many datasets (e.g. a <code>(10000, 30)</code> array), compute the statistic per dataset (<code>axis=1</code>), and the collection approximates the sampling distribution. Means of samples from a skewed distribution (e.g. exponential) become approximately normal.</p></div></details>
+<p><strong>Q58.</strong> Define bias, variance, MSE, and coverage probability, and say how each is estimated by simulation.</p>
+<details><summary>Show answer</summary><div class="ans"><p>Bias = <code>E[θ̂] - θ</code>, estimated by <code>estimates.mean() - true_value</code>. Variance via <code>estimates.var(ddof=1)</code>. MSE = <code>E[(θ̂ - θ)²]</code>, estimated by <code>np.mean((estimates - true_value) ** 2)</code>. Coverage: the proportion of simulated confidence intervals containing the true parameter, <code>covered.mean()</code>.</p></div></details>
+<p><strong>Q59.</strong> What belongs in a simulation design? Why use named constants? What checks validate a simulation? Why is the π example useful if it is not computationally competitive?</p>
+<details><summary>Show answer</summary><div class="ans"><p>Data-generating process, parameter values, sample size, number of replications, estimator/procedure, performance metric, and random-number strategy. Named constants (<code>MU</code>, <code>SIGMA</code>, <code>N</code>, <code>N_SIM</code>) make studies easier to audit. Validation: means match theory, probabilities in [0,1], correct output shape and support, histogram resembles the target, and estimates stabilize as simulation size grows; code can run successfully and still simulate the wrong model. The π example is conceptual: random sampling, geometric probability, indicators, Monte Carlo averaging, convergence, and simulation error.</p></div></details>
+<h3>Section 5.3: Bootstrap &amp; Permutation Methods</h3>
+<p><strong>Q60.</strong> Compare bootstrap and permutation: what operation generates the resamples, and what is each used for?</p>
+<details><summary>Show answer</summary><div class="ans"><p>Bootstrap samples observations with replacement from the observed sample to approximate the sampling distribution of a statistic (uncertainty). Permutation rearranges labels or observations under the null hypothesis to approximate the null distribution of a test statistic (hypothesis testing). Same mechanics (repeat, resample, compute, build an empirical distribution), different worlds.</p></div></details>
+<p><strong>Q61.</strong> Why does the bootstrap sample with replacement? What role does the empirical distribution play?</p>
+<details><summary>Show answer</summary><div class="ans"><p>The observed sample acts as an empirical approximation to the unknown population; sampling with replacement mimics repeated independent draws from it. Each bootstrap sample has the same n, with some values repeated and others absent.</p></div></details>
+<p><strong>Q62.</strong> How do you compute a bootstrap standard error, a percentile confidence interval, and bootstrap bias? Name other CI types.</p>
+<details><summary>Show answer</summary><div class="ans"><p>Bootstrap SE = <code>boot.std(ddof=1)</code>. Percentile 95% CI = <code>np.quantile(boot, [0.025, 0.975])</code>. Bias estimate = <code>boot.mean() - observed_stat</code>. Other CI types: basic, studentized, BCa.</p></div></details>
+<p><strong>Q63.</strong> Why resample rows (observational units) rather than columns independently? How do you bootstrap paired data like a correlation?</p>
+<details><summary>Show answer</summary><div class="ans"><p>Rows are the observational units; resampling columns independently destroys joint relationships. For paired data sample row indices: <code>idx = rng.choice(len(x), size=len(x), replace=True)</code> then use <code>x[idx]</code>, <code>y[idx]</code> so pairings stay intact.</p></div></details>
+<p><strong>Q64.</strong> What is exchangeability under the null, and how is a two-group permutation null distribution built?</p>
+<details><summary>Show answer</summary><div class="ans"><p>Under H0 the group labels are exchangeable, so they can be rearranged without changing the joint distribution. Pool the data, shuffle (<code>rng.permutation(combined)</code>), split into groups of the original sizes, compute the statistic, and repeat B times to form the null distribution.</p></div></details>
+<p><strong>Q65.</strong> How are one-sided and two-sided permutation p-values computed? Why is <code>(1 + count) / (B + 1)</code> used?</p>
+<details><summary>Show answer</summary><div class="ans"><p>One-sided (H₁: difference &gt; 0): <code>(null &gt;= observed).mean()</code>. Two-sided: <code>(np.abs(null) &gt;= np.abs(observed)).mean()</code>. The corrected Monte Carlo p-value <code>(1 + count) / (B + 1)</code> counts the observed arrangement and avoids reporting exactly zero.</p></div></details>
+<p><strong>Q66.</strong> Distinguish exact from Monte Carlo permutation tests. Why must a paired design use a different scheme, and what is the sign-flip idea?</p>
+<details><summary>Show answer</summary><div class="ans"><p>Exact tests enumerate every distinct reassignment (feasible for tiny data); Monte Carlo permutation tests use random subsets, so the p-value itself has Monte Carlo uncertainty. Paired data require preserving the pairing; shuffling all values as if independent may be invalid. With differences <code>d_i = after - before</code>, randomly flip signs (+d_i or -d_i) under a symmetry null.</p></div></details>
+<p><strong>Q67.</strong> List common bootstrap and permutation mistakes.</p>
+<details><summary>Show answer</summary><div class="ans"><p>Bootstrap: sampling without replacement (just rearranges the data); resampling columns independently; treating the bootstrap distribution as the observed-data distribution. Permutation: ignoring paired or clustered design; permuting when exchangeability is implausible; using the bootstrap distribution as the null distribution.</p></div></details>
+<p><strong>Q68.</strong> How should you choose the number of resamples B? Why can resampling not rescue a poor study? Why implement from scratch and then validate against SciPy, and how does passing a <code>statistic</code> function relate to Section 4.1?</p>
+<details><summary>Show answer</summary><div class="ans"><p>Choose B by stability: is the SE or CI endpoint stable, is the p-value near a threshold, what is the Monte Carlo variability? Larger B is smoother but costs more; do not choose ritualistically. Resampling conditions on the observed data and cannot repair an unrepresentative or badly collected dataset. Implement to understand, validate against <code>scipy.stats.bootstrap</code> / <code>permutation_test</code>, then use libraries appropriately. Passing <code>statistic</code> is a higher-order function (4.1), separating the resampling mechanism from the statistic being evaluated.</p></div></details>
+<hr />
+<h2>Part 3: Code and syntax questions</h2>
+<h3>Slicing and indexing</h3>
+<p><strong>C1.</strong> Let <code>x = np.array([10, 20, 30, 40, 50, 60])</code>. Evaluate: (a) <code>x[1:4]</code> (b) <code>x[:3]</code> (c) <code>x[-2:]</code> (d) <code>x[::2]</code> (e) <code>x[::-1]</code> (f) <code>x[1:-1]</code> (g) <code>x[4:1]</code> (h) <code>x[-3:-1]</code></p>
+<details><summary>Show answer</summary><div class="ans"><p>(a) <code>[20 30 40]</code> (b) <code>[10 20 30]</code> (c) <code>[50 60]</code> (d) <code>[10 30 50]</code> (e) <code>[60 50 40 30 20 10]</code> (f) <code>[20 30 40 50]</code> (g) <code>[]</code> (empty; start is after stop) (h) <code>[40 50]</code></p></div></details>
+<p><strong>C2.</strong> Let <code>X = np.array([[1,2,3],[4,5,6],[7,8,9]])</code>. Evaluate: (a) <code>X[0]</code> (b) <code>X[:, 1]</code> (c) <code>X[1:, :2]</code> (d) <code>X[-1, -1]</code> (e) <code>X[::2, ::2]</code> (f) <code>X[:, -1].shape</code> (g) <code>X[:, 1:2].shape</code> (h) <code>X[X &gt; 5]</code> (i) <code>X[:, [0, 2]]</code></p>
+<details><summary>Show answer</summary><div class="ans"><p>(a) <code>[1 2 3]</code> (b) <code>[2 5 8]</code> (c) <code>[[4 5], [7 8]]</code> (d) <code>9</code> (e) <code>[[1 3], [7 9]]</code> (f) <code>(3,)</code> (g) <code>(3, 1)</code> (h) <code>[6 7 8 9]</code> (i) <code>[[1 3], [4 6], [7 9]]</code></p></div></details>
+<p><strong>C3.</strong> Let <code>s = 'reproducible'</code>. Evaluate: (a) <code>s[:5]</code> (b) <code>s[-4:]</code> (c) <code>s[2:8:2]</code> (d) <code>s[::-1]</code> (e) <code>s[3]</code></p>
+<details><summary>Show answer</summary><div class="ans"><p>(a) <code>'repro'</code> (b) <code>'ible'</code> (c) <code>'pou'</code> (indexes 2, 4, 6) (d) <code>'elbicudorper'</code> (e) <code>'r'</code></p></div></details>
+<p><strong>C4.</strong> With <code>X</code> as in C2: (a) what does <code>X[3, 0]</code> do? (b) what is <code>X[0:10].shape</code>?</p>
+<details><summary>Show answer</summary><div class="ans"><p>(a) <code>IndexError</code> (rows are 0 to 2). (b) <code>(3, 3)</code>; slices clamp to the available range and do not raise.</p></div></details>
+<p><strong>C5.</strong> <code>X</code> has shape <code>(6, 4)</code> and <code>U, s, Vt = np.linalg.svd(X, full_matrices=False)</code>. Give the shapes of <code>U</code>, <code>s</code>, <code>Vt</code>, then of <code>U[:, :2]</code>, <code>s[:2]</code>, <code>Vt[:2, :]</code>, and <code>U[:, :2] @ np.diag(s[:2]) @ Vt[:2, :]</code>.</p>
+<details><summary>Show answer</summary><div class="ans"><p><code>U</code> is <code>(6, 4)</code>, <code>s</code> is <code>(4,)</code>, <code>Vt</code> is <code>(4, 4)</code>. <code>U[:, :2]</code> is <code>(6, 2)</code>, <code>s[:2]</code> is <code>(2,)</code>, <code>Vt[:2, :]</code> is <code>(2, 4)</code>, and the product is <code>(6, 4)</code> (a rank-2 approximation of X).</p></div></details>
+<p><strong>C6.</strong> <code>group_a</code> has 5 values and <code>group_b</code> has 7. With <code>combined = np.concatenate([group_a, group_b])</code> and <code>permuted = rng.permutation(combined)</code>, give the shapes of <code>combined</code>, <code>permuted[:len(group_a)]</code>, and <code>permuted[len(group_a):]</code>.</p>
+<details><summary>Show answer</summary><div class="ans"><p><code>combined</code> is <code>(12,)</code>; <code>permuted[:5]</code> is <code>(5,)</code>; <code>permuted[5:]</code> is <code>(7,)</code>.</p></div></details>
+<p><strong>C7.</strong> <code>xy</code> has shape <code>(100000, 2)</code>. What is the shape of <code>xy[:, 0]</code>? What is the shape and dtype of <code>inside = xy[:, 0]**2 + xy[:, 1]**2 &lt;= 1</code>? What does <code>4 * inside.mean()</code> estimate?</p>
+<details><summary>Show answer</summary><div class="ans"><p><code>(100000,)</code>; <code>inside</code> is a boolean array of shape <code>(100000,)</code>; <code>4 * inside.mean()</code> estimates π (area ratio π/4).</p></div></details>
+<p><strong>C8.</strong> A DataFrame <code>df</code> has the default index <code>0..9</code>. How many rows do <code>df.loc[0:2]</code> and <code>df.iloc[0:2]</code> return? Which columns does <code>df.iloc[:, 1:3]</code> return?</p>
+<details><summary>Show answer</summary><div class="ans"><p><code>df.loc[0:2]</code> returns 3 rows (labels 0, 1, 2; end inclusive); <code>df.iloc[0:2]</code> returns 2 rows (positions 0, 1; end exclusive); <code>df.iloc[:, 1:3]</code> returns the columns at positions 1 and 2.</p></div></details>
+<h3>Shapes, broadcasting, linear algebra</h3>
+<p><strong>C9.</strong> Give the result shape, or say it errors: (a) <code>(4,3) + (3,)</code> (b) <code>(4,3) + (4,)</code> (c) <code>(4,3) + (4,1)</code> (d) <code>(3,1) + (1,4)</code> (e) <code>(2,3) + (2,)</code> (f) <code>(5,1,3) + (4,1)</code></p>
+<details><summary>Show answer</summary><div class="ans"><p>(a) <code>(4,3)</code> (b) error (3 vs 4 mismatch) (c) <code>(4,3)</code> (d) <code>(3,4)</code> (e) error (3 vs 2) (f) <code>(5,4,3)</code></p></div></details>
+<p><strong>C10.</strong> For <code>X = np.array([[10,20],[12,25],[14,30]])</code>, evaluate <code>X.mean(axis=0)</code>, <code>X - X.mean(axis=0)</code>, <code>X.mean(axis=1)</code>, and the shape of <code>X.mean(axis=1, keepdims=True)</code>.</p>
+<details><summary>Show answer</summary><div class="ans"><p><code>X.mean(axis=0)</code> is <code>[12. 25.]</code>; <code>X - means</code> is <code>[[-2,-5],[0,0],[2,5]]</code>; <code>X.mean(axis=1)</code> is <code>[15. 18.5 22.]</code>; the keepdims shape is <code>(3, 1)</code>.</p></div></details>
+<p><strong>C11.</strong> With <code>x = np.array([1,2,3])</code> and <code>y = np.array([4,5,6])</code>, evaluate <code>x @ y</code>, <code>x * y</code>, <code>x.reshape(-1, 1).shape</code>, <code>np.array([1,2,3]) * 2</code>, and <code>[1,2,3] * 2</code>.</p>
+<details><summary>Show answer</summary><div class="ans"><p><code>x @ y = 32</code>; <code>x * y = [4 10 18]</code>; <code>(3, 1)</code>; the array times 2 is <code>[2 4 6]</code>, while the list times 2 is <code>[1, 2, 3, 1, 2, 3]</code>.</p></div></details>
+<p><strong>C12.</strong> <code>A</code> is <code>(2,3)</code> and <code>B</code> is <code>(3,4)</code>. What are the shapes of <code>A @ B</code>, <code>B @ A</code>, and <code>A * B</code>?</p>
+<details><summary>Show answer</summary><div class="ans"><p><code>A @ B</code> is <code>(2, 4)</code>; <code>B @ A</code> errors (inner dimensions 4 and 2 do not match); <code>A * B</code> errors (shapes <code>(2,3)</code> and <code>(3,4)</code> are not broadcastable).</p></div></details>
+<p><strong>C13.</strong> <code>X = np.array([[2,3],[5,7]])</code>, <code>target = np.array([2,3])</code>. Evaluate <code>np.sqrt(((X - target) ** 2).sum(axis=1))</code> and name the three ideas it combines.</p>
+<details><summary>Show answer</summary><div class="ans"><p><code>X - target</code> is <code>[[0,0],[3,4]]</code>; squared <code>[[0,0],[9,16]]</code>; sum over axis 1 <code>[0, 25]</code>; sqrt gives <code>[0., 5.]</code> (Euclidean distances from each row to the target). It combines broadcasting, element-wise arithmetic, and reduction across an axis.</p></div></details>
+<p><strong>C14.</strong> <code>X</code> has shape <code>(4,3)</code> and <code>r = X.sum(axis=1)</code>. Why does <code>X / r</code> fail? Give two fixes.</p>
+<details><summary>Show answer</summary><div class="ans"><p>Shapes <code>(4,3)</code> and <code>(4,)</code> compare 3 vs 4 from the right and fail. Fixes: <code>X / r.reshape(-1, 1)</code> or compute <code>r = X.sum(axis=1, keepdims=True)</code> so <code>r</code> is <code>(4, 1)</code>.</p></div></details>
+<p><strong>C15.</strong> For <code>X</code> with shape <code>(100, 5)</code>: give the shapes returned by <code>Q, R = np.linalg.qr(X)</code> and by <code>U, s, Vt = np.linalg.svd(X, full_matrices=False)</code>.</p>
+<details><summary>Show answer</summary><div class="ans"><p><code>Q</code> is <code>(100, 5)</code> and <code>R</code> is <code>(5, 5)</code>. <code>U</code> is <code>(100, 5)</code>, <code>s</code> is <code>(5,)</code>, <code>Vt</code> is <code>(5, 5)</code>.</p></div></details>
+<p><strong>C16.</strong> Fill in the blanks to verify a QR decomposition: <code>np.allclose(____, Q @ R)</code> and <code>np.allclose(Q.T @ Q, ____)</code>.</p>
+<details><summary>Show answer</summary><div class="ans"><p><code>np.allclose(X, Q @ R)</code> and <code>np.allclose(Q.T @ Q, np.eye(Q.shape[1]))</code>.</p></div></details>
+<p><strong>C17.</strong> Rewrite <code>beta = np.linalg.inv(X.T @ X) @ X.T @ y</code> using a preferred function. How do you solve <code>Ax = b</code>?</p>
+<details><summary>Show answer</summary><div class="ans"><p><code>beta, *_ = np.linalg.lstsq(X, y, rcond=None)</code>. For <code>Ax = b</code>: <code>x = np.linalg.solve(A, b)</code>.</p></div></details>
+<p><strong>C18.</strong> What is wrong with <code>assert A == B</code> for two float matrices that should be equal? What should you write?</p>
+<details><summary>Show answer</summary><div class="ans"><p>Floating-point results rarely match exactly, and <code>A == B</code> returns an element-wise array (so <code>assert</code> on it is also ambiguous). Use <code>assert np.allclose(A, B)</code>.</p></div></details>
+<h3>Functions</h3>
+<p><strong>C19.</strong> What does this print?</p>
+<pre><code class="language-python">def add_score(scores):
+    scores.append(100)
+
+def add_score2(scores):
+    return scores + [100]
+
+a = [90, 80]
+r = add_score(a)
+print(a, r)
+b = [90, 80]
+c = add_score2(b)
+print(b, c)
+</code></pre>
+<details><summary>Show answer</summary><div class="ans"><p>First line: <code>[90, 80, 100] None</code> (the function mutates <code>a</code> and returns None). Second line: <code>[90, 80] [90, 80, 100]</code> (input unchanged).</p></div></details>
+<p><strong>C20.</strong> What does this print?</p>
+<pre><code class="language-python">x = 5
+def f():
+    x = 10
+    return x
+print(f(), x)
+
+RATE = 0.05
+def apply_rate(v):
+    return v * RATE
+RATE = 0.10
+print(apply_rate(100))
+</code></pre>
+<details><summary>Show answer</summary><div class="ans"><p><code>10 5</code> (the local <code>x</code> does not change the global). Then <code>10.0</code>: <code>apply_rate</code> reads the global <code>RATE</code> at call time, which is now 0.10 (a hidden dependency).</p></div></details>
+<p><strong>C21.</strong> Evaluate: (a) <code>list(map(lambda x: x**2, [1,2,3,4]))</code> (b) <code>list(filter(lambda x: x % 2 == 0, range(1, 7)))</code> (c) <code>reduce(lambda a, b: a + b, [1,2,3,4])</code> (d) <code>reduce(lambda a, b: a * b, [1,2,3,4])</code>. What import does <code>reduce</code> need?</p>
+<details><summary>Show answer</summary><div class="ans"><p>(a) <code>[1, 4, 9, 16]</code> (b) <code>[2, 4, 6]</code> (c) <code>10</code> (d) <code>24</code>. <code>from functools import reduce</code>.</p></div></details>
+<p><strong>C22.</strong> Given the function below, what do <code>center([1,2,3])</code> and <code>center([1,2,3], target=100)</code> return?</p>
+<pre><code class="language-python">def center(values, target=0):
+    mean = sum(values) / len(values)
+    return [x - mean + target for x in values]
+</code></pre>
+<details><summary>Show answer</summary><div class="ans"><p><code>center([1,2,3])</code> is <code>[-1.0, 0.0, 1.0]</code>; <code>center([1,2,3], target=100)</code> is <code>[99.0, 100.0, 101.0]</code>.</p></div></details>
+<p><strong>C23.</strong> What does <code>summary([2, 4, 6])</code> return, and what type is it? How do you unpack it?</p>
+<pre><code class="language-python">def summary(values):
+    return sum(values) / len(values), min(values), max(values)
+</code></pre>
+<details><summary>Show answer</summary><div class="ans"><p><code>(4.0, 2, 6)</code>, a tuple. Unpack with <code>mean, minimum, maximum = summary(scores)</code>.</p></div></details>
+<p><strong>C24.</strong> With <code>def square(x): return x ** 2</code> and <code>def apply_twice(function, value): return function(function(value))</code>, what is <code>apply_twice(square, 3)</code>?</p>
+<details><summary>Show answer</summary><div class="ans"><p><code>square(square(3)) = square(9) = 81</code>.</p></div></details>
+<p><strong>C25.</strong> (a) Write <code>classify(score, threshold=80)</code> returning 'high' or 'low'. (b) Rewrite <code>list(map(square, values))</code> as a comprehension. (c) Rewrite <code>list(filter(is_even, values))</code> as a comprehension.</p>
+<details><summary>Show answer</summary><div class="ans"><p>(a) <code>def classify(score, threshold=80):</code> then <code>if score &gt;= threshold: return 'high'</code> and <code>return 'low'</code>. (b) <code>[square(x) for x in values]</code> (c) <code>[x for x in values if is_even(x)]</code></p></div></details>
+<p><strong>C26.</strong> What does <code>print(map(square, [1, 2]))</code> show, and how do you get the values?</p>
+<details><summary>Show answer</summary><div class="ans"><p>It shows a <code>&lt;map object at 0x...&gt;</code>: <code>map</code> returns a lazy iterator. Use <code>list(map(square, [1, 2]))</code> to get <code>[1, 4]</code>.</p></div></details>
+<h3>Plotting and pandas syntax</h3>
+<p><strong>C27.</strong> Which snippet maps color to data and which sets it? (a) <code>ggplot(df, aes(x='a', y='b', color='group')) + geom_point()</code> (b) <code>ggplot(df, aes(x='a', y='b')) + geom_point(color='black')</code></p>
+<details><summary>Show answer</summary><div class="ans"><p>(a) maps color to the <code>group</code> variable (color encodes data). (b) sets a fixed color for all points (styling).</p></div></details>
+<p><strong>C28.</strong> Fill in the blanks to save a 300-dpi PNG with tight bounding box and also a PDF: <code>fig.savefig('figures/f.png', ____=300, ____='tight')</code> and <code>fig.savefig('figures/f.____')</code>.</p>
+<details><summary>Show answer</summary><div class="ans"><p><code>dpi=300</code>, <code>bbox_inches='tight'</code>, and <code>.pdf</code>.</p></div></details>
+<p><strong>C29.</strong> What does each produce? (a) <code>df['group'].value_counts(normalize=True)</code> (b) <code>pd.crosstab(df['group'], df['outcome'])</code> (c) <code>sns.relplot(data=df, x='baseline', y='score', col='group')</code></p>
+<details><summary>Show answer</summary><div class="ans"><p>(a) proportions of each group (each count divided by the total) rather than counts. (b) a contingency table of counts for group by outcome. (c) a seaborn figure with one scatterplot panel per group (faceting by column).</p></div></details>
+<h3>Reproducibility syntax</h3>
+<p><strong>C30.</strong> A notebook has Cell 1 (imports), Cell 2 (<code>mean_score</code>), Cell 3 (builds <code>df</code>), Cell 4 (<code>mean_score = df['score'].mean()</code>). It was run in the order 1, 3, 4, 2 and looked fine. What happens after Restart and Run All, and how do you fix it?</p>
+<details><summary>Show answer</summary><div class="ans"><p>Cell 2 runs before <code>mean_score</code> is defined, so a <code>NameError</code> occurs after Restart and Run All (it only worked earlier because of hidden state from running Cell 4 first). Fix by reordering so the computation (Cells 3 and 4) comes before anything that uses it, then restart and run all again until it succeeds.</p></div></details>
+<p><strong>C31.</strong> Write: (a) the command to render <code>report.qmd</code> to Word (b) the command for a live preview (c) the command to record dependencies (d) the command to restore them (e) the cell option that hides one code block.</p>
+<details><summary>Show answer</summary><div class="ans"><p>(a) <code>quarto render report.qmd --to docx</code> (b) <code>quarto preview report.qmd</code> (c) <code>python -m pip freeze &gt; requirements.txt</code> (d) <code>python -m pip install -r requirements.txt</code> (e) <code>#| echo: false</code> at the top of the cell.</p></div></details>
+<p><strong>C32.</strong> <code>rng = np.random.default_rng(556); a = rng.normal(size=3)</code>, then <code>rng = np.random.default_rng(556); b = rng.normal(size=3)</code>. Is <code>np.array_equal(a, b)</code> True? What if both used <code>np.random.normal(size=3)</code> without a seed?</p>
+<details><summary>Show answer</summary><div class="ans"><p>Yes, <code>True</code>: the same seed gives the same sequence. Without a seed, <code>np.random.normal(size=3)</code> will not reproduce the same values across runs.</p></div></details>
+<h3>Simulation</h3>
+<p><strong>C33.</strong> Write code to estimate P(X &gt; 1.96) for X ~ N(0,1) with 100,000 draws. About what value do you expect?</p>
+<details><summary>Show answer</summary><div class="ans"><p><code>x = rng.normal(size=100000)</code> and <code>estimate = (x &gt; 1.96).mean()</code>. Expect about 0.025.</p></div></details>
+<p><strong>C34.</strong> What is the shape of <code>rng.normal(size=(10000, 30)).mean(axis=1)</code>, and what does each element represent?</p>
+<details><summary>Show answer</summary><div class="ans"><p><code>(10000,)</code>; each element is the mean of one simulated sample of size 30 (together they approximate the sampling distribution of the sample mean).</p></div></details>
+<p><strong>C35.</strong> Complete the inverse-transform sampler for Exponential(rate 2), give its approximate mean, and write the equivalent direct NumPy call.</p>
+<pre><code class="language-python">u = rng.uniform(size=10000)
+lam = 2
+x = ____
+</code></pre>
+<details><summary>Show answer</summary><div class="ans"><p><code>x = -np.log(1 - u) / lam</code>. The mean is about <code>1 / lam = 0.5</code>. Direct call: <code>rng.exponential(scale=1 / lam, size=10000)</code>.</p></div></details>
+<p><strong>C36.</strong> A discrete variable has A 0.2, B 0.5, C 0.3. What category does each U give: 0.10, 0.65, 0.70, 0.95? Write the Bernoulli(0.3) generator using <code>u</code>.</p>
+<details><summary>Show answer</summary><div class="ans"><p>0.10 gives A; 0.65 gives B; 0.70 gives C (since B requires <code>0.2 ≤ U &lt; 0.7</code>); 0.95 gives C. Bernoulli(0.3): <code>x = (u &lt; 0.3).astype(int)</code> (mean near 0.3).</p></div></details>
+<p><strong>C37.</strong> Write code for (a) the running mean of <code>draws</code> (b) the Monte Carlo standard error of <code>g.mean()</code>.</p>
+<details><summary>Show answer</summary><div class="ans"><p>(a) <code>running_mean = np.cumsum(draws) / np.arange(1, len(draws) + 1)</code> (b) <code>mcse = g.std(ddof=1) / np.sqrt(len(g))</code></p></div></details>
+<p><strong>C38.</strong> What is the bug here?</p>
+<pre><code class="language-python">for i in range(100):
+    rng = np.random.default_rng(556)
+    results[i] = rng.normal()
+</code></pre>
+<details><summary>Show answer</summary><div class="ans"><p>The seed is reset every iteration, so every iteration produces the same value. Create <code>rng</code> once before the loop and draw sequentially.</p></div></details>
+<p><strong>C39.</strong> <code>estimates</code> holds 10,000 sample means and the true mean is 5. Write code for the estimated bias, variance, and MSE.</p>
+<details><summary>Show answer</summary><div class="ans"><p><code>bias = estimates.mean() - 5</code>; <code>variance = estimates.var(ddof=1)</code>; <code>mse = np.mean((estimates - 5) ** 2)</code>.</p></div></details>
+<h3>Resampling</h3>
+<p><strong>C40.</strong> Write one bootstrap replicate of the mean of <code>x</code>. What goes wrong if you use <code>replace=False</code>?</p>
+<details><summary>Show answer</summary><div class="ans"><p><code>bs = rng.choice(x, size=len(x), replace=True); bs.mean()</code>. With <code>replace=False</code> you merely rearrange the original data, so every replicate has the same mean and there is no variability (bootstrap SE would be 0).</p></div></details>
+<p><strong>C41.</strong> What is the shape of <code>samples = rng.choice(x, size=(B, len(x)), replace=True)</code>? How do you get <code>B</code> bootstrap means from it? What is a drawback when B and n are both huge?</p>
+<details><summary>Show answer</summary><div class="ans"><p><code>(B, len(x))</code>. Use <code>samples.mean(axis=1)</code> to get <code>B</code> bootstrap means. Drawback: memory, since <code>(1_000_000, 1000)</code> creates a huge array; batching or a loop may be better (most vectorized is not automatically best).</p></div></details>
+<p><strong>C42.</strong> Fill in the blank for a 95% percentile interval: <code>lower, upper = np.quantile(boot, [____, ____])</code>.</p>
+<details><summary>Show answer</summary><div class="ans"><p><code>[0.025, 0.975]</code>.</p></div></details>
+<p><strong>C43.</strong> Write code to bootstrap the correlation of paired arrays <code>x</code> and <code>y</code> so that pairings are preserved.</p>
+<details><summary>Show answer</summary><div class="ans"><p><code>idx = rng.choice(len(x), size=len(x), replace=True)</code>, then <code>np.corrcoef(x[idx], y[idx])[0, 1]</code>, repeated B times; the same indices keep the pairs together.</p></div></details>
+<p><strong>C44.</strong> <code>null = np.array([-3, -1, 0, 1, 2, 4])</code>, <code>observed = 2</code>, <code>B = 6</code>. Compute (a) the one-sided p-value (b) the two-sided p-value using absolute values (c) the corrected Monte Carlo two-sided p-value.</p>
+<details><summary>Show answer</summary><div class="ans"><p>(a) values at least 2: 2 and 4, so <code>2/6 = 0.333</code>. (b) absolute values are 3, 1, 0, 1, 2, 4; those at least 2 are 3, 2, 4, so <code>3/6 = 0.5</code>. (c) <code>(1 + 3) / (6 + 1) = 4/7 ≈ 0.571</code>.</p></div></details>
+<p><strong>C45.</strong> Given the function below, what is the shape of <code>bootstrap_statistic(x, np.median, 5000, rng)</code>, and which Section 4.1 idea does passing <code>np.median</code> illustrate?</p>
+<pre><code class="language-python">def bootstrap_statistic(data, statistic, n_boot, rng):
+    results = np.empty(n_boot)
+    for b in range(n_boot):
+        sample = rng.choice(data, size=len(data), replace=True)
+        results[b] = statistic(sample)
+    return results
+</code></pre>
+<details><summary>Show answer</summary><div class="ans"><p><code>(5000,)</code>. Passing <code>np.median</code> illustrates higher-order functions and first-class functions (a function as an argument), separating resampling from the statistic.</p></div></details>
+<p><strong>C46.</strong> Find the mistake in each: (a) a bootstrap with <code>rng.choice(x, size=len(x), replace=False)</code> (b) resampling the <code>age</code> and <code>score</code> columns independently, then computing their correlation (c) using the bootstrap distribution as the null distribution for a p-value (d) shuffling all values of paired before/after data as if independent.</p>
+<details><summary>Show answer</summary><div class="ans"><p>(a) sampling without replacement only shuffles the data; use <code>replace=True</code>. (b) independent column resampling destroys the joint relationship; resample rows (or row indices). (c) the bootstrap distribution approximates the sampling distribution, not the null; the null comes from a permutation scheme consistent with H0. (d) paired data need a scheme that preserves pairs (e.g. sign-flipping differences), not a free shuffle of all values.</p></div></details></main><script>const A=()=>document.querySelectorAll('details');document.getElementById('o').onclick=()=>A().forEach(d=>d.open=true);document.getElementById('c').onclick=()=>A().forEach(d=>d.open=false);</script></body></html>
